@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 قوة البطل الخارق: خريطة تعلم البرمجة للأطفال 12+</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Changa:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        /* --- المتغيرات والألوان (ألوان الأبطال الخارقين) --- */
+        :root {
+            --power-blue: #007bff; /* قوة العقل */
+            --fun-green: #28a745;  /* قوة السرعة */
+            --focus-orange: #fd7e14; /* قوة التركيز */
+            --epic-purple: #6f42c1; /* قوة الإبداع */
+            --bg-color: #e9f7fe;   /* خلفية السماء الهادئة */
+            --text-color: #343a40; /* لون النص الأساسي */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 15px;
+            direction: rtl;
+            text-align: right;
+        }
+
+        /* --- حاوية المحتوى الرئيسي --- */
+        .container { 
+            max-width: 1000px; 
+            margin: 20px auto; 
+            background: #ffffff; 
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border: 5px solid var(--power-blue);
+        }
+
+        /* --- رأس الصفحة (Header) --- */
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+            border-bottom: 4px dashed var(--fun-green);
+        }
+
+        header h1 {
+            font-family: 'Changa', sans-serif;
+            font-size: 2.5rem;
+            color: var(--epic-purple);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        header p { font-size: 1.1rem; color: var(--focus-orange); font-weight: 600; }
+        
+        /* --- تصميم المراحل (Stages) - تصميم مرح ولطيف --- */
+        .stage-card {
+            background: var(--light);
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-left: 10px solid;
+            transition: transform 0.3s ease;
+        }
+        .stage-card:hover { transform: translateY(-5px); }
+        
+        /* تلوين الحدود لكل مرحلة */
+        .stage-card[data-stage="1"] { border-color: var(--fun-green); }
+        .stage-card[data-stage="2"] { border-color: var(--power-blue); }
+        .stage-card[data-stage="3"] { border-color: var(--focus-orange); }
+        .stage-card[data-stage="4"] { border-color: var(--epic-purple); }
+
+        .stage-header {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8f9fa;
+        }
+        
+        .stage-header h2 {
+            font-family: 'Changa', sans-serif;
+            font-size: 1.7rem;
+            color: var(--text-color);
+            margin: 0;
+            flex-grow: 1;
+        }
+
+        .stage-header .icon {
+            font-size: 2.2rem;
+            margin-left: 15px;
+            color: var(--power-blue);
+        }
+
+        /* تفاصيل المرحلة (Accordion Content) */
+        .stage-details {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.6s ease-in-out, opacity 0.6s ease-in-out, padding 0.6s ease-in-out;
+            padding: 0 25px;
+            border-top: 1px dashed #ccc;
+        }
+        .stage-card.active .stage-details {
+            max-height: 1500px;
+            opacity: 1;
+            padding: 25px;
+        }
+        
+        /* سهم التوسيع */
+        .stage-header .fa-chevron-down {
+            transition: transform 0.3s;
+            color: var(--fun-green);
+        }
+        .stage-card.active .fa-chevron-down {
+            transform: rotate(180deg);
+        }
+
+        /* --- الكروت والتفاصيل الداخلية --- */
+        .detail-item {
+            background: #f1f8ff;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-right: 4px solid var(--power-blue);
+            font-size: 1.05rem;
+        }
+        .detail-item h4 {
+            color: var(--focus-orange);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .detail-item h4 i {
+            margin-left: 10px;
+            color: var(--epic-purple);
+        }
+        
+        .project-list {
+            list-style: none;
+            padding-right: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .project-list li {
+            background: var(--power-blue);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- مربع الإنجازات (Milestone) --- */
+        .milestone-box {
+            background: linear-gradient(135deg, var(--fun-green), #98e69f);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 25px;
+            font-size: 1.15rem;
+            box-shadow: 0 8px 20px rgba(40, 167, 69, 0.4);
+        }
+        .milestone-box strong {
+            background: #fff;
+            color: var(--text-color);
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-weight: 700;
+            display: inline-block;
+            margin: 5px;
+        }
+        
+        /* --- الفوتر (Footer) --- */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: var(--text-color);
+            color: #ffc107;
+            margin-top: 30px;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <i class="fas fa-bolt" style="color:var(--focus-orange); font-size: 3rem;"></i>
+            <h1>🌟 قوة البطل الخارق في البرمجة! 💡</h1>
+            <p>خريطة طريق ممتعة لتعلم بناء الألعاب وتصميم العوالم الرقمية (لعمر 12 سنة)</p>
+        </header>
+        
+        <div class="stage-card active" data-stage="1">
+            <div class="stage-header">
+                <span class="icon" style="color:var(--fun-green);"><i class="fas fa-dice-d6"></i></span>
+                <h2>المحطة 1: قوة العقل والتحدي (Scratch) 🧩</h2>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="stage-details">
+                <p>هذه هي البداية! ستتعلم كيف تتحكم في الأوامر وتجعل الشخصيات تفعل ما تريده، كأنك تحمل **جهاز تحكم سحري**.</p>
+                
+                <div class="detail-item">
+                    <h4><i class="fas fa-brain"></i> القوة المكتسبة (Superpower): التفكير المنظم!</h4>
+                    <p>هنا ستتعلم أساسيات لغة أي مبرمج:</p>
+                    <ul style="list-style:disc; margin-right: 25px;">
+                        <li>**التسلسل:** كيف تجعل الكود يعمل خطوة بخطوة.</li>
+                        <li>**التكرار (Loops):** كيف تجعل الشخصية تقفز 10 مرات بأمر واحد.</li>
+                        <li>**الشروط (If/Else):** كيف تجعل القطة تقول "مياو" *إذا* لمست الفأر.</li>
+                    </ul>
+                </div>
+
+                <div class="detail-item">
+                    <h4><i class="fas fa-gamepad"></i> المهام البطولية (Projects):</h4>
+                    <p>عليك إنجاز هذه المهام لتصبح أقوى!</p>
+                    <ul class="project-list">
+                        <li>لعبة (تخمين الرقم السري)</li>
+                        <li>قصة مصورة تفاعلية</li>
+                        <li>لعبة تصادم الكواكب (Pong)</li>
+                    </ul>
+                </div>
+
+                <div class="milestone-box">
+                    <i class="fas fa-medal"></i>
+                    <h3>إنجاز المحطة:</h3>
+                    <p>أنت الآن **خبير الكتل البصرية!** يمكنك **بناء أول لعبة فيديو كاملة** بنفسك. <strong>المدة: 1-2 شهر.</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="stage-card" data-stage="2">
+            <div class="stage-header">
+                <span class="icon" style="color:var(--power-blue);"><i class="fas fa-palette"></i></span>
+                <h2>المحطة 2: قوة بناء العوالم (HTML & CSS) 🎨</h2>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="stage-details">
+                <p>الآن ستتعلم كيف تبني وتصمم المواقع الإلكترونية، مثل تصميم مقر الأبطال السري! **HTML** هو هيكل البناء، و**CSS** هو الألوان والأثاث.</p>
+                
+                <div class="detail-item">
+                    <h4><i class="fas fa-bolt"></i> القوة المكتسبة (Superpower): التصميم السريع!</h4>
+                    <ul style="list-style:disc; margin-right: 25px;">
+                        <li>**HTML:** وضع النصوص والصور والروابط في مكانها الصحيح.</li>
+                        <li>**CSS:** اختيار الألوان، الخطوط، وتوزيع العناصر لتبدو رائعة.</li>
+                        <li>**الأداة:** محرر الكود البسيط (VS Code).</li>
+                    </ul>
+                </div>
+
+                <div class="detail-item">
+                    <h4><i class="fas fa-star"></i> المهام البطولية (Projects):</h4>
+                    <p>ابدأ ببناء هذه العوالم:</p>
+                    <ul class="project-list">
+                        <li>صفحة تعريفية عن بطلك الخارق المفضل</li>
+                        <li>قائمة بـ (أفضل 5 ألعاب فيديو) بتصميم جذاب</li>
+                        <li>رسالة سرية مصممة بألوان مبهجة</li>
+                    </ul>
+                </div>
+
+                <div class="milestone-box" style="background:linear-gradient(135deg, var(--power-blue), #8dc4ff);">
+                    <i class="fas fa-globe"></i>
+                    <h3>إنجاز المحطة:</h3>
+                    <p>أنت الآن **مهندس الديكور الرقمي!** يمكنك **تصميم ونشر صفحة ويب** جميلة المظهر على الإنترنت. <strong>المدة: 2-3 أشهر.</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="stage-card" data-stage="3">
+            <div class="stage-header">
+                <span class="icon" style="color:var(--focus-orange);"><i class="fas fa-robot"></i></span>
+                <h2>المحطة 3: قوة التحكم في الآلات (Python) 🐍</h2>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="stage-details">
+                <p>هنا نستخدم **اللغة السرية** للمبرمجين الحقيقيين: **بايثون**. إنها أسهل لغة لكتابة كود يفهمه الكمبيوتر. هذه القوة تمنحك القدرة على **برمجة روبوتات صغيرة**!</p>
+                
+                <div class="detail-item">
+                    <h4><i class="fas fa-lock"></i> القوة المكتسبة (Superpower): كتابة الكود الحقيقي!</h4>
+                    <ul style="list-style:disc; margin-right: 25px;">
+                        <li>**كتابة الأوامر:** كيف تطلب من الكمبيوتر أن يحسب، يقرأ، ويكرر المهام.</li>
+                        <li>**البيانات (Data):** كيف تخزن نقاط اللعبة وأسماء اللاعبين.</li>
+                        <li>**الدوال (Functions):** صناعة أوامر جديدة (مثل الأمر: "اطلاق-صاروخ").</li>
+                    </ul>
+                </div>
+
+                <div class="detail-item">
+                    <h4><i class="fas fa-code"></i> المهام البطولية (Projects):</h4>
+                    <p>ابني آلاتك الخاصة:</p>
+                    <ul class="project-list">
+                        <li>آلة حاسبة سحرية بسيطة</li>
+                        <li>لعبة حجر ورقة مقص (ضد الكمبيوتر)</li>
+                        <li>برنامج يقوم بتشفير رسالتك السرية</li>
+                    </ul>
+                </div>
+
+                <div class="milestone-box" style="background:linear-gradient(135deg, var(--focus-orange), #ffc88a);">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>إنجاز المحطة:</h3>
+                    <p>أنت الآن **ساحر الكود!** يمكنك **كتابة برامج منطقية** تحل المشاكل وتتفاعل مع المستخدم. <strong>المدة: 3-4 أشهر.</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="stage-card" data-stage="4">
+            <div class="stage-header">
+                <span class="icon" style="color:var(--epic-purple);"><i class="fas fa-rocket"></i></span>
+                <h2>المحطة 4: قوة الإبداع اللامحدود (صناعة الألعاب) 🚀</h2>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="stage-details">
+                <p>هذه هي المحطة النهائية! ستستخدم لغة بايثون بالإضافة إلى مكتبة **Pygame** لتحويل الكود إلى **رسومات متحركة وأصوات مدهشة**. هذا هو حلم أي بطل!</p>
+                
+                <div class="detail-item">
+                    <h4><i class="fas fa-magic"></i> القوة المكتسبة (Superpower): خلق الألعاب!</h4>
+                    <ul style="list-style:disc; margin-right: 25px;">
+                        <li>**الرسوم:** تحريك الشخصيات وتغيير خلفيات اللعبة.</li>
+                        <li>**الصوت:** إضافة موسيقى ومؤثرات صوتية لـ "الأكشن".</li>
+                        <li>**التصادم:** كيف تجعل الكرات تتصادم وتختفي.</li>
+                    </ul>
+                </div>
+
+                <div class="detail-item">
+                    <h4><i class="fas fa-trophy"></i> المهام البطولية (Projects):</h4>
+                    <p>قم بصناعة ألعابك الخاصة:</p>
+                    <ul class="project-list">
+                        <li>لعبة **الطائر السعيد** (نسخة جديدة من Flappy Bird)</li>
+                        <li>لعبة تصويب بسيطة (Alien Shooter)</li>
+                        <li>عرض مشروعك الأخير على موقع Scratch أو GitHub.</li>
+                    </ul>
+                </div>
+
+                <div class="milestone-box" style="background:linear-gradient(135deg, var(--epic-purple), #9a84d8);">
+                    <i class="fas fa-crown"></i>
+                    <h3>إنجاز المحطة:</h3>
+                    <p>أنت الآن **صانع العوالم الأسطوري!** لديك **لعبة كاملة** من تصميمك وكودك الخاص. **مستعد للتعمق في أي تخصص!**</p>
+                    <p><strong>المدة: 4-5 أشهر.</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <i class="fas fa-hand-sparkles" style="margin-left: 10px;"></i>
+            <h3>✨ تذكر: لا يوجد بطل لا يقع في الأخطاء! (Debugging هو قوتك الخارقة!)</h3>
+            <p>ابدأ مغامرة الكود الآن... العالم ينتظر بطلًا مثلك!</p>
+            <p style="font-size:0.8rem; margin-top: 10px;">© 2025 Powered by Gemini.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.querySelectorAll('.stage-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const stage = header.closest('.stage-card');
+                const isActive = stage.classList.contains('active');
+
+                // إغلاق كل المراحل الأخرى
+                document.querySelectorAll('.stage-card').forEach(otherStage => {
+                    otherStage.classList.remove('active');
+                });
+
+                // فتح أو إغلاق المرحلة الحالية
+                if (!isActive) {
+                    stage.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
